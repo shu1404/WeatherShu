@@ -15,64 +15,106 @@
     <link rel="stylesheet" href="{% static './stylle.css' %}" />
   </head>
   <body>
-        <header>
-        <nav class="navbar">
-            <span class="hamburger-btn material-symbols-rounded">menu</span>
-            <a href="#" class="logo">
-                <img src="https://i.pinimg.com/736x/16/58/2d/16582d563493385f863a35510ba676d7.jpg" alt="logo">
-                <h2>WeatherShu</h2>
-            </a>
-            <ul class="links">
-                <span class="close-btn material-symbols-rounded">close</span>
+<header>
+    <nav class="navbar">
+        <span class="hamburger-btn material-symbols-rounded">menu</span>
+<a href="https://vk.com/sshukurenai" class="logo">
+    <!-- Вместо ссылки на pinimg используем локальный файл -->
+    <img src="{% static 'images/logo.jpg' %}" alt="logo">
+    <h2>WeatherShu</h2>
+</a>
+        <ul class="links">
+            <span class="close-btn material-symbols-rounded">close</span>
+            {% if user.is_authenticated %}
+                <li>
+                    <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" style="background:none; border:none; color:#fff; cursor:pointer; font:inherit; text-transform: uppercase;">Logout</button>
+                    </form>
+                </li>
+            {% endif %}
+        </ul>
 
-            </ul>
+        {% if user.is_authenticated %}
+            <span class="user-email" style="color: #fff; font-weight: bold; margin-left: 15px;">
+                {{ user.email }}
+            </span>
+        {% else %}
             <button class="login-btn">LOG IN</button>
-        </nav>
-    </header>
+        {% endif %}
+    </nav>
+</header>
 
     <div class="blur-bg-overlay"></div>
     <div class="form-popup">
         <span class="close-btn material-symbols-rounded">close</span>
+
+        <!-- БЛОК ЛОГИНА -->
         <div class="form-box login">
             <div class="form-details">
                 <h2>Welcome Back</h2>
                 <p>Please log in using your personal information to stay connected with us.</p>
             </div>
-            <div class="form-content">
-                <h2>LOGIN</h2>
-                <form action="#">
-                    <div class="input-field">
-                        <input type="text" required>
-                        <label>Email</label>
-                    </div>
-                    <div class="input-field">
-                        <input type="password" required>
-                        <label>Password</label>
-                    </div>
-                    <button type="submit">Log In</button>
-                </form>
+<div class="form-content">
+    <h2>LOGIN</h2>
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+
+        {% if messages %}
+            <div class="error-msg" style="color: red; font-size: 12px; margin-bottom: 10px;">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+            <div class="input-field">
+                <input type="text" name="email" required> <!-- Добавлен name -->
+                <label>Email</label>
+            </div>
+            <div class="input-field">
+                <input type="password" name="password" required> <!-- Добавлен name -->
+                <label>Password</label>
+            </div>
+            <button type="submit">Log In</button>
+        </form>
                 <div class="bottom-link">
                     Don't have an account?
                     <a href="#" id="signup-link">Signup</a>
                 </div>
             </div>
         </div>
+
+        <!-- БЛОК РЕГИСТРАЦИИ -->
         <div class="form-box signup">
             <div class="form-details">
                 <h2>Create Account</h2>
                 <p>To become a part of our community, please sign up using your personal information.</p>
             </div>
-            <div class="form-content">
-                <h2>SIGNUP</h2>
-                <form action="#">
+<div class="form-content">
+    <h2>SIGNUP</h2>
+    <form method="post" action="{% url 'signup' %}">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="error-msg" style="color: white; background: rgba(255,0,0,0.5); padding: 5px; margin-bottom: 10px; font-size: 12px;">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <p>{{ error }}</p> <!-- <p> создастся только при наличии ошибки -->
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
                     <div class="input-field">
-                        <input type="text" required>
+                        <input type="email" name="email" required>
                         <label>Enter your email</label>
                     </div>
+
                     <div class="input-field">
-                        <input type="password" required>
+                        <input type="password" name="password1" required>
                         <label>Create password</label>
                     </div>
+
                     <button type="submit">Sign Up</button>
                 </form>
                 <div class="bottom-link">
@@ -110,11 +152,11 @@
             <div>
                 <p class="wind">15 km/h</p>
                 <p>скорость ветра</p>
-            </div>
+              </div>
         </div>
       </div>
       </div>
     </div>
-    <script src="{% static './mainn.js' %}"></script>
+    <script src="{% static './mainn.js' %}?v=2"></script>
   </body>
 </html>

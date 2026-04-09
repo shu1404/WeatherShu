@@ -11,7 +11,7 @@
 body {
     height: 100vh;
     width: 100%;
-    background: url("images/hero-bg.jpg") center/cover no-repeat;
+
 }
 
 header {
@@ -166,17 +166,16 @@ header {
     align-items: center;
 }
 
-.login .form-details {
-    padding: 0 40px;
-    background: url("images/sky.jpg");
-    background-position: center;
-    background-size: cover;
-}
-
+.login .form-details, 
 .signup .form-details {
-    padding: 0 20px;
-    background: url("images/sky.jpg");
-    background-position: center;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 330px;      /* Фиксированная ширина для картинки */
+    min-height: 100%;  /* Растягиваем на всю высоту попапа */
+    background: url("/static/images/sky.jpg") no-repeat center;
     background-size: cover;
 }
 
@@ -298,10 +297,6 @@ form button:hover {
 
     .navbar {
         padding: 15px 0;
-    }
-
-    .navbar .logo img {
-        display: none;
     }
 
     .navbar .logo h2 {
